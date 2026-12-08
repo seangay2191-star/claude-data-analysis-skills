@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+
+# large rendered outputs; the committed PNG/SVG examples are the exceptions
+*.tiff
+*.tif
+
+# real experimental data must never be committed to this repository
+examples/data/real/
+*.raw

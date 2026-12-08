@@ -1,0 +1,20 @@
+=== Protein Assay 4PL Fit Summary ===
+
+Input file: data/bca_plate.csv
+Blank mean absorbance: 0.0463
+Standard curve range: 25.0–2000.0 ug/mL
+
+Curve model: 4-Parameter Logistic
+  a (bottom asymptote) = 0.00062
+  b (Hill slope)       = 0.95294
+  c (EC50)             = 1332.07934
+  d (top asymptote)    = 1.50776
+  R²                   = 0.999942
+
+Unknown samples: 6
+  Unk-1: 324.485 ug/mL  
+  Unk-2: 315.579 ug/mL  
+  Unk-3: 306.511 ug/mL  
+  Unk-4: 863.293 ug/mL  
+  Unk-5: 872.615 ug/mL  
+  Unk-6: 886.366 ug/mL  
