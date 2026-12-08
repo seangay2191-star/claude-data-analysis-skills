@@ -1,5 +1,7 @@
 # Claude data analysis skills
 
+[![tests](https://github.com/seangay2191-star/claude-data-analysis-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/seangay2191-star/claude-data-analysis-skills/actions/workflows/tests.yml)
+
 Agent skills for protein engineering and biophysics data analysis, written and
 used at the bench by a molecular neuroscientist. Each one takes a raw instrument
 export or structure prediction output and returns a quantitative answer with the
@@ -110,6 +112,28 @@ Requires Python 3.10+, `numpy`, `scipy`, `pandas`, `matplotlib`, `openpyxl`.
 ```bash
 pip install numpy scipy pandas matplotlib openpyxl
 ```
+
+---
+
+## Tests
+
+```bash
+pip install pytest
+pytest tests/
+```
+
+The suite builds data from parameters that are known exactly, runs the analysis
+code on it, and asserts the recovered values match what went in. That is the
+only kind of test that catches a fit which converges on the wrong answer, which
+is what the defect above did.
+
+The Kd tests assert the two things the physics requires and the old code
+violated: the fitted Kd must not change with the amplitude of the Fnorm signal,
+and must not change with its direction. They are checked across both directions,
+nine spans from 10 to 300 permille and four affinities from 20 nM to 5 µM, plus
+1200 noisy replicates asserting the error is centred on zero rather than merely
+small. Run against the original bounded fit, 20 of those 72 parameter sets fail
+and the span-independence check returns 1,000,000 nM against a true 180 nM.
 
 ---
 
