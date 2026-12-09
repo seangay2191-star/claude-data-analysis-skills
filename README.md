@@ -60,34 +60,6 @@ on structural inputs and are run against your own AlphaFold output or PDB files;
 there is no synthetic example for them here, because a fabricated structure
 would not demonstrate anything real.
 
----
-
-## A bug these examples caught
-
-Building the examples above against a known ground truth exposed a defect that
-had survived ordinary use. It is fixed here, and it is the reason the examples
-exist.
-
-**A sigmoidal fit constrained by an arbitrary fence.** In the MST model `top` is
-the plateau at low ligand and `bottom` the plateau at high ligand, but the
-parameter bounds were centred the other way round, on the data's minimum and
-maximum, with a hard-coded slack of 50 permille. That is only correct when Fnorm
-*falls* with ligand. On a rising curve wider than the slack, the true `top` lies
-outside its own lower bound, so the optimizer clamped it there, bent the midpoint
-to compensate, and returned a converged-looking **528 nM for a true 180 nM** with
-no warning.
-
-Kd is the midpoint of a curve and has no dependence on the size of the Fnorm
-signal, so a fit whose answer changes with the signal amplitude is reporting an
-artefact of its own constraints. The bounds are gone. The initial guess is read
-from the data instead, and fit quality is reported rather than enforced: the
-script prints R² and warns when the midpoint falls outside the measured ladder.
-Across both signal directions, nine spans from 10 to 300 permille and four
-affinities from 20 nM to 5 µM, the fit now recovers the true Kd exactly on
-noiseless data, and over 1200 noisy replicates its error is centred on zero and
-independent of span and direction.
-
----
 
 ## Running the scripts directly
 
